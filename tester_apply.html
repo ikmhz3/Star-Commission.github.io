@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>申请测试人员 - 约稿小系统</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #ffffff 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #2c3e50;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .header {
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease 0.3s forwards;
+    }
+    
+    .title {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      color: #7f8c8d;
+      margin-bottom: 10px;
+    }
+    
+    .application-form {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-top: 30px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease 0.5s forwards;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 1.1rem;
+    }
+    
+    .form-textarea, .form-input, .form-select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      resize: vertical;
+    }
+    
+    .form-textarea {
+      min-height: 150px;
+    }
+    
+    .form-textarea:focus, .form-input:focus, .form-select:focus {
+      border-color: #4b6cb7;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.1);
+    }
+    
+    .form-hint {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+    
+    .submit-btn {
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(75, 108, 183, 0.3);
+      margin-top: 20px;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(75, 108, 183, 0.4);
+    }
+    
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+    
+    .submit-btn:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #4b6cb7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(75, 108, 183, 0.3);
+    }
+    
+    .back-btn:hover {
+      background: #3a5999;
+      transform: translateX(-3px);
+    }
+    
+    .email-status {
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      margin: 20px 0;
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+    
+    .email-status.success {
+      background: linear-gradient(135deg, #27ae60, #2ecc71);
+    }
+    
+    .email-status.error {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+    }
+    
+    .email-status h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+    
+    .email-status p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    /* 移动端适配 */
+    @media (max-width: 768px) {
+      .application-form {
+        padding: 25px;
+      }
+      
+      .title {
+        font-size: 2.2rem;
+      }
+      
+      .submit-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 返回按钮 -->
+  <button class="back-btn" onclick="goBack()">
+    <span>←</span> 返回
+  </button>
+  
+  <div class="container">
+    <div class="header">
+      <h1 class="title">申请成为测试人员</h1>
+      <p class="subtitle">感谢您对约稿小系统的关注，请填写以下申请信息</p>
+    </div>
+    
+    <div class="application-form">
+      <div class="form-group">
+        <label class="form-label">请根据当前项目给出≥2的建议</label>
+        <textarea class="form-textarea" id="suggestions" placeholder="请详细描述您对项目的改进建议，至少提供2条..." required></textarea>
+        <p class="form-hint">请确保至少提供2条有价值的建议，这将有助于我们改进项目并成为测试人员的关键指标</p>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">联系方式</label>
+        <input type="text" class="form-input" id="contact" placeholder="请输入您的手机号、QQ号或微信号..." required>
+        <p class="form-hint">请确保联系方式准确，以便我们与您取得联系</p>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">您希望如何参与测试？</label>
+        <select class="form-select" id="testType" required>
+          <option value="">请选择测试类型</option>
+          <option value="功能测试">功能测试 - 测试系统各项功能是否正常</option>
+          <option value="用户体验测试">用户体验测试 - 提供界面和交互改进建议</option>
+          <option value="性能测试">性能测试 - 测试系统在不同环境下的表现</option>
+          <option value="兼容性测试">兼容性测试 - 测试不同设备和浏览器的兼容性</option>
+          <option value="其他">其他类型</option>
+        </select>
+      </div>
+      
+      <button class="submit-btn" id="submitBtn" onclick="submitApplication()">提交申请</button>
+      
+      <div class="email-status" id="emailStatus">
+        <!-- 邮件发送状态将在这里显示 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 提交申请
+    function submitApplication() {
+      const suggestions = document.getElementById('suggestions').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const testType = document.getElementById('testType').value;
+      const submitBtn = document.getElementById('submitBtn');
+      const emailStatus = document.getElementById('emailStatus');
+      
+      // 验证表单
+      if (!suggestions || !contact || !testType) {
+        showEmailStatus('请填写所有必填字段', 'error');
+        return;
+      }
+      
+      // 验证建议数量（至少2条）
+      const suggestionCount = suggestions.split('\n').filter(line => line.trim().length > 0).length;
+      if (suggestionCount < 2) {
+        showEmailStatus('请至少提供2条建议，每条建议请换行分隔', 'error');
+        return;
+      }
+      
+      // 禁用提交按钮
+      submitBtn.disabled = true;
+      submitBtn.textContent = '提交中...';
+      
+      // 构造邮件内容
+      const subject = `测试人员申请 - ${contact}`;
+      let body = `尊敬的约稿小系统团队：\n\n`;
+      body += `我想申请成为项目的测试人员，以下是我的申请信息：\n\n`;
+      body += `----------------------------------------\n`;
+      body += `联系方式：${contact}\n`;
+      body += `测试类型：${testType}\n`;
+      body += `----------------------------------------\n\n`;
+      body += `我对项目的建议（共${suggestionCount}条）：\n\n`;
+      body += `${suggestions}\n\n`;
+      body += `期待您的回复！\n\n`;
+      body += `此致`;
+      body += `---\n本申请通过约稿小系统测试人员申请页面自动生成`;
+      
+      // 编码邮件内容
+      const encodedSubject = encodeURIComponent(subject);
+      const encodedBody = encodeURIComponent(body);
+      
+      // 创建mailto链接
+      const mailtoLink = `mailto:1163865193@qq.com?subject=${encodedSubject}&body=${encodedBody}`;
+      
+      // 显示发送状态
+      showEmailStatus('正在打开邮件客户端...', 'info');
+      
+      // 打开默认邮件客户端
+      setTimeout(() => {
+        window.location.href = mailtoLink;
+        
+        // 显示成功提示
+        setTimeout(() => {
+          showEmailStatus('邮件客户端已打开！请检查您的默认邮件程序。<br>如果未自动打开，请手动发送邮件至：1163865193@qq.com', 'success');
+          
+          // 重置表单
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '提交申请';
+          }, 3000);
+        }, 1000);
+      }, 500);
+    }
+    
+    // 显示邮件发送状态
+    function showEmailStatus(message, type) {
+      const emailStatus = document.getElementById('emailStatus');
+      emailStatus.innerHTML = `
+        <h3>${type === 'success' ? '✅ 提交成功' : type === 'error' ? '❌ 提交失败' : '⏳ 处理中'}</h3>
+        <p>${message}</p>
+      `;
+      emailStatus.className = `email-status ${type}`;
+      emailStatus.style.display = 'block';
+      
+      // 如果是错误信息，3秒后自动隐藏
+      if (type === 'error') {
+        setTimeout(() => {
+          emailStatus.style.display = 'none';
+        }, 3000);
+      }
+    }
+    
+    // 返回主页面
+    function goBack() {
+      // 添加页面切换动画
+      document.body.style.opacity = '0';
+      document.body.style.transform = 'translateY(20px)';
+      document.body.style.transition = 'all 0.5s ease';
+      
+      setTimeout(() => {
+        window.location.href = 'developer_apply.html';
+      }, 500);
+    }
+    
+    // 页面加载动画
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.opacity = '0';
+      document.body.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+        document.body.style.transform = 'translateY(0)';
+        document.body.style.transition = 'all 0.8s ease';
+      }, 100);
+    });
+
+  </script>
+</body>
+</html>

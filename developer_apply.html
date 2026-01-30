@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>申请加入开发团队 - 约稿小系统</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #ffffff 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #2c3e50;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .header {
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease 0.3s forwards;
+    }
+    
+    .title {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      color: #7f8c8d;
+      margin-bottom: 10px;
+    }
+    
+    .options-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 50px;
+      position: relative;
+      height: 300px;
+    }
+    
+    .option {
+      width: 280px;
+      height: 200px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease forwards;
+    }
+    
+    .option:nth-child(1) { 
+      animation-delay: 0.5s; 
+    }
+    
+    .option:nth-child(2) { 
+      animation-delay: 0.7s; 
+    }
+    
+    .option:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .option.active {
+      width: 350px;
+      height: 250px;
+      z-index: 10;
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: white;
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(75, 108, 183, 0.3);
+    }
+    
+    .option.inactive {
+      width: 220px;
+      height: 160px;
+      background: #e9ecef;
+      color: #7f8c8d;
+      transform: translateY(0);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .option-icon {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+    
+    .option.active .option-icon {
+      font-size: 4rem;
+    }
+    
+    .option.inactive .option-icon {
+      font-size: 2.5rem;
+      opacity: 0.7;
+    }
+    
+    .option-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .option.active .option-title {
+      font-size: 1.8rem;
+    }
+    
+    .option.inactive .option-title {
+      font-size: 1.2rem;
+    }
+    
+    .option-desc {
+      font-size: 1rem;
+      line-height: 1.4;
+      max-width: 80%;
+      transition: all 0.3s ease;
+    }
+    
+    .option.active .option-desc {
+      font-size: 1.1rem;
+    }
+    
+    .option.inactive .option-desc {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    
+    .confirmation {
+      margin-top: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    
+    .confirmation.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .confirm-btn {
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(75, 108, 183, 0.3);
+    }
+    
+    .confirm-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(75, 108, 183, 0.4);
+    }
+    
+    .confirm-btn:active {
+      transform: translateY(0);
+    }
+    
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #4b6cb7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(75, 108, 183, 0.3);
+    }
+    
+    .back-btn:hover {
+      background: #3a5999;
+      transform: translateX(-3px);
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* 移动端适配 */
+    @media (max-width: 768px) {
+      .options-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        height: auto;
+      }
+      
+      .option {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .option.active {
+        width: 100%;
+        max-width: 350px;
+      }
+      
+      .option.inactive {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 返回按钮 - 已修复 -->
+  <button class="back-btn" onclick="goBack()">
+    <span>←</span> 返回
+  </button>
+  
+  <div class="container">
+    <div class="header">
+      <h1 class="title">申请加入开发团队</h1>
+      <p class="subtitle">欢迎你申请开发人员，请选择您想申请的职位</p>
+    </div>
+    
+    <div class="options-container">
+      <div class="option" id="developerOption" onclick="selectOption('developer')">
+        <div class="option-icon">💻</div>
+        <h3 class="option-title">申请开发人员</h3>
+        <p class="option-desc">参与代码编写、功能开发和系统维护</p>
+      </div>
+      
+      <div class="option" id="testerOption" onclick="selectOption('tester')">
+        <div class="option-icon">🔍</div>
+        <h3 class="option-title">申请测试人员</h3>
+        <p class="option-desc">参与功能测试、Bug反馈和用户体验优化</p>
+      </div>
+    </div>
+    
+    <div class="confirmation" id="confirmation">
+      <button class="confirm-btn" onclick="confirmSelection()">确认选择</button>
+    </div>
+  </div>
+
+  <script>
+    let selectedOption = null;
+    
+    // 选择选项
+    function selectOption(option) {
+      const developerOption = document.getElementById('developerOption');
+      const testerOption = document.getElementById('testerOption');
+      const confirmation = document.getElementById('confirmation');
+      
+      // 如果点击的是已选中的选项，则取消选择
+      if (selectedOption === option) {
+        resetOptions();
+        return;
+      }
+      
+      // 更新选择
+      selectedOption = option;
+      
+      if (option === 'developer') {
+        developerOption.classList.add('active');
+        developerOption.classList.remove('inactive');
+        testerOption.classList.add('inactive');
+        testerOption.classList.remove('active');
+      } else {
+        testerOption.classList.add('active');
+        testerOption.classList.remove('inactive');
+        developerOption.classList.add('inactive');
+        developerOption.classList.remove('active');
+      }
+      
+      // 显示确认按钮
+      confirmation.classList.add('active');
+    }
+    
+    // 重置选项
+    function resetOptions() {
+      const developerOption = document.getElementById('developerOption');
+      const testerOption = document.getElementById('testerOption');
+      const confirmation = document.getElementById('confirmation');
+      
+      developerOption.classList.remove('active', 'inactive');
+      testerOption.classList.remove('active', 'inactive');
+      confirmation.classList.remove('active');
+      
+      selectedOption = null;
+    }
+    
+    // 确认选择
+    function confirmSelection() {
+      if (!selectedOption) return;
+      
+      const role = selectedOption === 'developer' ? '开发人员' : '测试人员';
+      
+      // 根据选择跳转到不同页面
+      if (selectedOption === 'developer') {
+        // 开发人员申请流程 - 跳转到开发人员申请页面
+        goToDeveloperApply();
+      } else {
+        // 测试人员申请流程 - 跳转到测试人员申请页面
+        goToTesterApply();
+      }
+    }
+    
+    // 跳转到开发人员申请页面
+    function goToDeveloperApply() {
+      // 添加页面切换动画
+      document.body.style.opacity = '0';
+      document.body.style.transform = 'translateY(20px)';
+      document.body.style.transition = 'all 0.5s ease';
+      
+      setTimeout(() => {
+        window.location.href = 'developer.html';
+      }, 500);
+    }
+    
+    // 跳转到测试人员申请页面
+    function goToTesterApply() {
+      // 添加页面切换动画
+      document.body.style.opacity = '0';
+      document.body.style.transform = 'translateY(20px)';
+      document.body.style.transition = 'all 0.5s ease';
+      
+      setTimeout(() => {
+        window.location.href = 'tester_apply.html';
+      }, 500);
+    }
+    
+    // 返回主页面
+    function goBack() {
+      // 添加页面切换动画
+      document.body.style.opacity = '0';
+      document.body.style.transform = 'translateY(20px)';
+      document.body.style.transition = 'all 0.5s ease';
+      
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 500);
+    }
+    
+    // 页面加载动画
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.opacity = '0';
+      document.body.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+        document.body.style.transform = 'translateY(0)';
+        document.body.style.transition = 'all 0.8s ease';
+      }, 100);
+    });
+  </script>
+</body>
+</html>

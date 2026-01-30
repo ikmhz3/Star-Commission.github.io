@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="keyname" content="辰星，html，小软件">
+  <meta name="description" content="星之约 - 关于我们">
+  <meta name="author" content="辰星">
+  <meta name="robots" content="All">
+  <meta name="build" content="2025.08.25">
+  <meta name="copyright" content="辰星">
+  <meta name="reply-to" content="1163865193@qq.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我们 - 约稿小系统</title>
+  <style>
+/* 展开折叠按钮样式 */
+.toggle-versions-btn {
+  background: linear-gradient(90deg, #FFE0B2, #E9F1F6) !important;
+  color: white !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  padding: 10px 20px !important;
+  border-radius: 25px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.toggle-versions-btn:hover {
+  background: linear-gradient(90deg, #D6ECF0, #F9F1F6) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4) !important;
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      color: #2c3e50;
+    }
+    
+    .about-container {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .about-header {
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      color: white;
+      padding: 60px 30px 40px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .back-button-container {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+    
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateX(-5px);
+    }
+    
+    .about-title {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    
+    .about-subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    
+    .about-content {
+      padding: 40px;
+    }
+    
+    .about-section {
+      margin-bottom: 40px;
+      padding: 30px;
+      background: #f8f9fa;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      color: #4b6cb7;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e9ecef;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .section-title i {
+      font-size: 1.5rem;
+    }
+    
+    .project-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .info-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border-left: 4px solid #4b6cb7;
+    }
+    
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .info-card h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+    
+    .info-card p {
+      color: #6c757d;
+      line-height: 1.5;
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+    
+    .team-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+    }
+    
+    .team-name {
+      font-size: 1.3rem;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+    
+    .team-role {
+      color: #4b6cb7;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .team-contact {
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+    
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .tech-item {
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(75, 108, 183, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .tech-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(75, 108, 183, 0.4);
+    }
+    
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .contact-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: #4b6cb7;
+    }
+    
+    .contact-title {
+      font-size: 1.2rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    
+    .contact-detail {
+      color: #6c757d;
+      margin-bottom: 15px;
+    }
+    
+    .contact-link {
+      color: #4b6cb7;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .contact-link:hover {
+      color: #182848;
+      text-decoration: underline;
+    }
+    
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #4b6cb7;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      color: #6c757d;
+      font-size: 1rem;
+    }
+    
+    .page-transition {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #4b6cb7, #182848);
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    .page-transition.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .transition-loader {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .transition-loader::before {
+      content: "";
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top: 4px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .transition-text {
+      color: white;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .page-content {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .page-content.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+    
+    .fade-out {
+      animation: fadeOut 0.6s ease forwards;
+    }
+    
+    @media (max-width: 768px) {
+      .about-content {
+        padding: 20px;
+      }
+      
+      .about-section {
+        padding: 20px;
+      }
+      
+      .project-info,
+      .team-grid,
+      .contact-info,
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .back-button-container {
+        top: 15px;
+        left: 15px;
+      }
+      
+      .back-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+      
+      .about-title {
+        font-size: 2rem;
+      }
+    }
+    /* 历史版本时间轴样式 */
+.version-timeline {
+    position: relative;
+    margin: 30px 0;
+    padding-left: 30px;
+}
+
+.version-timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #4b6cb7, #182848);
+    border-radius: 2px;
+}
+
+.version-item {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 4px solid #4b6cb7;
+}
+
+.version-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.version-item::before {
+    content: '';
+    position: absolute;
+    left: -39px;
+    top: 30px;
+    width: 15px;
+    height: 15px;
+    background: #4b6cb7;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #4b6cb7;
+}
+
+.version-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.version-date {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4b6cb7;
+    background: rgba(75, 108, 183, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.version-number {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    background: #f8f9fa;
+    padding: 6px 12px;
+    border-radius: 15px;
+    border: 1px solid #e9ecef;
+}
+
+.version-title {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.version-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.version-features li {
+    position: relative;
+    padding: 8px 0 8px 25px;
+    color: #34495e;
+    line-height: 1.5;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.version-features li:last-child {
+    border-bottom: none;
+}
+
+.version-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    color: #27ae60;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    background: rgba(39, 174, 96, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.version-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.badge-new {
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+    color: white;
+}
+
+.badge-update {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    color: white;
+}
+
+.badge-fix {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.badge-feature {
+    background: linear-gradient(45deg, #9b59b6, #8e44ad);
+    color: white;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .version-timeline {
+        padding-left: 20px;
+    }
+    
+    .version-timeline::before {
+        left: 10px;
+    }
+    
+    .version-item::before {
+        left: -29px;
+    }
+    
+    .version-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .version-item:hover {
+        transform: translateY(-5px);
+    }
+}
+/* 版本时间轴动画 */
+@keyframes versionSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.version-item {
+    animation: versionSlideIn 0.6s ease forwards;
+}
+
+/* 为每个版本项设置不同的延迟动画 */
+.version-item:nth-child(1) { animation-delay: 0.1s; }
+.version-item:nth-child(2) { animation-delay: 0.2s; }
+.version-item:nth-child(3) { animation-delay: 0.3s; }
+.version-item:nth-child(4) { animation-delay: 0.4s; }
+.version-item:nth-child(5) { animation-delay: 0.5s; }
+.version-item:nth-child(6) { animation-delay: 0.6s; }
+.version-item:nth-child(7) { animation-delay: 0.7s; }
+.version-item:nth-child(8) { animation-delay: 0.8s; }
+/* 版本折叠功能 */
+.version-timeline.collapsed .version-item:nth-child(n+4) {
+  display: none;
+}
+
+.version-timeline.collapsed .version-item:nth-child(-n+3) {
+  display: block;
+}
+
+#toggleVersions {
+  transition: all 0.3s ease;
+}
+
+#toggleVersions.collapsed span {
+  transform: rotate(0deg);
+}
+
+#toggleVersions.expanded span {
+  transform: rotate(180deg);
+}
+  </style>
+</head>
+<body>
+  <!-- 页面切换动画层 -->
+  <div class="page-transition" id="pageTransition">
+    <div class="transition-content">
+      <div class="transition-loader"></div>
+      <div class="transition-text">加载中...</div>
+    </div>
+  </div>
+
+  <!-- 用div包裹所有内容 -->
+  <div class="page-content" id="pageContent">
+    <div class="about-container">
+      <div class="about-header">
+        <!-- 返回按钮 -->
+        <div class="back-button-container">
+          <button class="back-btn" onclick="goBack()">
+            <span>←</span> 返回主页
+          </button>
+        </div>
+        
+        <h1 class="about-title">关于我们</h1>
+        <p class="about-subtitle">了解约稿小系统的背后故事与团队</p>
+      </div>
+      
+      <div class="about-content">
+        <!-- 项目介绍 -->
+        <div class="about-section">
+          <h2 class="section-title">
+            <i>🚀</i> 项目介绍
+          </h2>
+          <p style="color: #34495e; line-height: 1.7; margin-bottom: 20px; font-size: 1.1rem;">
+            约稿小系统是一个专为兽圈创作者和画师设计的约稿平台，致力于提供快速、便捷且丝滑的约稿流程管理体验。
+            我们通过精心设计的模板和直观的操作界面，让约稿过程变得更加简单高效。
+          </p>
+          
+          <div class="project-info">
+            <div class="info-card">
+              <h3>项目愿景</h3>
+              <p>打造兽圈最友好的约稿平台，连接画师，让每一次约稿都成为愉快的体验。</p>
+            </div>
+            
+            <div class="info-card">
+              <h3>核心功能</h3>
+              <p>模板选择、配件管理、邮件自动化、收藏系统等一站式约稿解决方案。</p>
+            </div>
+            
+            <div class="info-card">
+              <h3>技术特色</h3>
+              <p>响应式设计、本地存储、邮件集成、动画效果，提供流畅的用户体验。</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 团队介绍 -->
+        <div class="about-section">
+          <h2 class="section-title">
+            <i>👥</i> 开发团队
+          </h2>
+          <p style="color: #34495e; line-height: 1.7; margin-bottom: 20px; font-size: 1.1rem;">
+            我们由兽圈的爱好者组成，致力于为兽圈提供优质的约稿工具。
+          </p>
+          
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-avatar">
+                🌟
+              </div>
+              <h3 class="team-name">辰星</h3>
+              <p class="team-role">项目负责人 & 大部分代码开发者</p>
+              <p class="team-contact">QQ: 1163865193</p>
+            </div>
+            
+            <div class="team-card">
+              <div class="team-avatar">
+                🎨
+              </div>
+              <h3 class="team-name">AAA.黎域</h3>
+              <p class="team-role">前端开发 & UI设计</p>
+              <p class="team-contact">QQ: 194521916</p>
+            </div>
+          
+          <div style="margin-top: 30px;">
+            <h3 style="color: #2c3e50; margin-bottom: 15px; font-size: 1.3rem;">特别鸣谢</h3>
+            <p style="color: #6c757d; line-height: 1.6;">
+              感谢所有参与测试的用户：焱星、洛血、牢雪狐、苏白晨、厌世萝卜张田中、z等。
+              同时感谢 DeepSeek、豆包、ChatGPT 等 AI 工具的协助，以及 WebCat、Acode 等编辑软件的支持。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 技术栈 -->
+        <div class="about-section">
+          <h2 class="section-title">
+            <i>💻</i> 技术栈
+          </h2>
+          <p style="color: #34495e; line-height: 1.7; margin-bottom: 20px; font-size: 1.1rem;">
+            我们使用现代化的 Web 技术栈，确保系统的稳定性和用户体验。
+          </p>
+          
+          <div class="tech-stack">
+            <div class="tech-item">HTML5</div>
+            <div class="tech-item">CSS3</div>
+            <div class="tech-item">JavaScript</div>
+            <div class="tech-item">响应式设计</div>
+            <div class="tech-item">本地存储</div>
+            <div class="tech-item">邮件集成</div>
+            <div class="tech-item">动画效果</div>
+            <div class="tech-item">移动端优化</div>
+          </div>
+        </div>
+        
+        <!-- 项目统计 -->
+        <div class="about-section">
+          <h2 class="section-title">
+            <i>📊</i> 项目统计
+          </h2>
+          <p style="color: #34495e; line-height: 1.7; margin-bottom: 20px; font-size: 1.1rem;">
+            自项目启动以来，我们不断改进和优化系统功能。
+          </p>
+          
+          <div class="stats-container">
+            <div class="stat-card">
+              <div class="stat-value">2025.08.25</div>
+              <div class="stat-label">创建时间</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-value">6+</div>
+              <div class="stat-label">模板数量</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-value">8+</div>
+              <div class="stat-label">团队成员</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-value">10+</div>
+              <div class="stat-label">测试用户</div>
+            </div>
+          </div>
+          <!-- 历史版本图 -->
+<div class="about-section">
+  <!-- 添加展开折叠按钮的标题部分 -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 class="section-title">
+      <i>📈</i> 历史版本
+    </h2>
+<button id="toggleVersions" class="toggle-versions-btn">
+  <span>▼</span> 展开所有
+</button>
+  </div>
+  <p style="color: #34495e; line-height: 1.7; margin-bottom: 20px; font-size: 1.1rem;">
+    回顾约稿小系统的成长历程，见证每一次重要的更新与改进。
+  </p>
+
+  <div class="version-timeline" id="versionTimeline">
+
+  <div class="version-timeline">
+    <!-- 版本 1.5.0 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.11.18</span>
+        <span class="version-number">v1.5.0</span>
+      </div>
+      <h3 class="version-title">配件显示以及界面优化</h3>
+      <ul class="version-features">
+        <li>添加配件高亮信息显示，支持查看模板内所包含的配件信息</li>
+        <li>添加配件设置、高亮信息显示设置功能</li>
+        <li>优化用户体验和界面交互</li>
+      </ul>
+    </div>
+
+    <!-- 版本 1.4.8 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.10.08</span>
+        <span class="version-number">v1.4.8</span>
+      </div>
+      <h3 class="version-title">功能优化</h3>
+      <ul class="version-features">
+        <li>将"修改头像昵称"功能转移到主文件中</li>
+        <li>优化个人中心功能布局</li>
+        <li>改进用户信息管理流程</li>
+      </ul>
+    </div>
+
+    <!-- 版本 1.4.5 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.10.07</span>
+        <span class="version-number">v1.4.5</span>
+      </div>
+      <h3 class="version-title">问题修复</h3>
+      <ul class="version-features">
+        <li>修复了已知的界面显示问题</li>
+        <li>优化了系统性能</li>
+        <li>改进了错误处理机制</li>
+      </ul>
+    </div>
+
+    <!-- 版本 1.4 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.10.06</span>
+        <span class="version-number">v1.4</span>
+      </div>
+      <h3 class="version-title">模板功能增强</h3>
+      <ul class="version-features">
+        <li>为模板添加配件系统</li>
+        <li>在设置中添加"配件高亮显示"选项</li>
+        <li>添加"配件高亮显示样式"自定义功能</li>
+        <li>增强模板个性化设置</li>
+      </ul>
+    </div>
+
+    <!-- 版本 1.3 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.10.03</span>
+        <span class="version-number">v1.3</span>
+      </div>
+      <h3 class="version-title">团队扩展功能</h3>
+      <ul class="version-features">
+        <li>添加申请开发人员功能</li>
+        <li>添加申请测试人员功能</li>
+        <li>完善团队协作机制</li>
+        <li>优化申请流程界面</li>
+      </ul>
+    </div>
+
+    <!-- 版本 1.2 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.09.25</span>
+        <span class="version-number">v1.2</span>
+      </div>
+      <h3 class="version-title">系统优化</h3>
+      <ul class="version-features">
+        <li>修复已知的系统问题</li>
+        <li>优化用户界面交互</li>
+        <li>改进系统稳定性</li>
+        <li>增强错误处理能力</li>
+      </ul>
+    </div>
+
+    <!-- 版本 1.1 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.09.20</span>
+        <span class="version-number">v1.1</span>
+      </div>
+      <h3 class="version-title">功能扩展</h3>
+      <ul class="version-features">
+        <li>添加每日签到功能</li>
+        <li>完善积分奖励系统</li>
+        <li>优化用户激励机制</li>
+        <li>改进界面动画效果</li>
+      </ul>
+    </div>
+
+    <!-- 版本 1.0 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.09.07</span>
+        <span class="version-number">v1.0</span>
+      </div>
+      <h3 class="version-title">首次测试版发布</h3>
+      <ul class="version-features">
+        <li>实现基本约稿流程</li>
+        <li>添加涟漪动画效果</li>
+        <li>完成核心功能开发</li>
+        <li>进行内部测试验证</li>
+      </ul>
+    </div>
+
+    <!-- 版本 0.1 -->
+    <div class="version-item">
+      <div class="version-header">
+        <span class="version-date">2025.08.25</span>
+        <span class="version-number">v0.1</span>
+      </div>
+      <h3 class="version-title">项目启动</h3>
+      <ul class="version-features">
+        <li>软件开始开发</li>
+        <li>确定项目需求和架构</li>
+        <li>搭建基础开发环境</li>
+        <li>制定开发计划和时间表</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div style="text-align: center; margin-top: 30px;">
+    <p style="color: #6c757d; font-style: italic;">
+      "每一次更新都是为了更好的体验，感谢您一直以来的支持！"
+    </p>
+  </div>
+</div>
+        </div>
+        
+        <!-- 联系方式 -->
+        <div class="about-section">
+          <h2 class="section-title">
+            <i>📞</i> 联系我们
+          </h2>
+          <p style="color: #34495e; line-height: 1.7; margin-bottom: 20px; font-size: 1.1rem;">
+            如果您有任何问题、建议或合作意向，欢迎通过以下方式联系我们。
+          </p>
+          
+          <div class="contact-info">
+            <div class="contact-card">
+              <div class="contact-icon">📧</div>
+              <h3 class="contact-title">邮箱联系</h3>
+              <p class="contact-detail">项目相关问题咨询</p>
+              <a href="mailto:1163865193@qq.com" class="contact-link">1163865193@qq.com</a>
+            </div>
+            
+            <div class="contact-card">
+              <div class="contact-icon">💬</div>
+              <h3 class="contact-title">QQ交流</h3>
+              <p class="contact-detail">直接与主持者交流</p>
+              <p class="contact-detail">辰星: 1163865193</p>
+            </div>
+            
+            <div class="contact-card">
+              <div class="contact-icon">🚀</div>
+              <h3 class="contact-title">加入我们</h3>
+              <p class="contact-detail">申请成为开发或测试人员</p>
+              <a href="developer_apply.html" class="contact-link">立即申请 →</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 版权信息 -->
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e9ecef;">
+          <p style="color: #6c757d; font-size: 0.9rem;">
+            &copy; 2025 约稿小系统 - 由辰星制作 | 版本 1.5.0 | 最后更新时间: 未完结
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 页面导航函数
+    function navigateTo(url, transitionText = '加载中...') {
+      // 显示过渡动画
+      const transition = document.getElementById('pageTransition');
+      const transitionTextEl = document.querySelector('.transition-text');
+      const pageContent = document.getElementById('pageContent');
+      
+      // 设置过渡文本
+      if (transitionTextEl) {
+        transitionTextEl.textContent = transitionText;
+      }
+      
+      // 开始退出动画
+      pageContent.classList.remove('active');
+      pageContent.classList.add('fade-out');
+      
+      // 显示过渡层
+      setTimeout(() => {
+        transition.classList.add('active');
+        
+        // 延迟跳转，让动画有足够时间显示
+        setTimeout(() => {
+          window.location.href = url;
+        }, 800);
+        
+      }, 300);
+    }
+
+    // 页面加载完成后的动画
+    document.addEventListener('DOMContentLoaded', function() {
+      const pageContent = document.getElementById('pageContent');
+      const transition = document.getElementById('pageTransition');
+      
+      // 隐藏过渡层
+      setTimeout(() => {
+        transition.classList.remove('active');
+      }, 100);
+      
+      // 显示内容动画
+      setTimeout(() => {
+        pageContent.classList.add('active');
+        pageContent.classList.add('fade-in');
+      }, 200);
+    });
+
+    // 返回主页函数
+    function goBack() {
+      navigateTo('index.html', '返回主页...');
+    }
+// 版本展开折叠功能
+document.addEventListener('DOMContentLoaded', function() {
+  const toggleBtn = document.getElementById('toggleVersions');
+  const timeline = document.getElementById('versionTimeline');
+  
+  if (toggleBtn && timeline) {
+    // 初始状态：折叠，只显示前3个版本
+    timeline.classList.add('collapsed');
+    toggleBtn.classList.add('collapsed');
+    
+    toggleBtn.addEventListener('click', function() {
+      const isCollapsed = timeline.classList.contains('collapsed');
+      
+      if (isCollapsed) {
+        // 展开所有版本
+        timeline.classList.remove('collapsed');
+        toggleBtn.classList.remove('collapsed');
+        toggleBtn.classList.add('expanded');
+        toggleBtn.innerHTML = '<span>🔼</span> 折叠所有';
+      } else {
+        // 折叠到前3个版本
+        timeline.classList.add('collapsed');
+        toggleBtn.classList.remove('expanded');
+        toggleBtn.classList.add('collapsed');
+        toggleBtn.innerHTML = '<span>🔼</span> 展开所有';
+      }
+    });
+  }
+  
+  // 右侧滑动条功能
+  const scrollIndicator = document.getElementById('scrollIndicator');
+  const scrollThumb = document.getElementById('scrollThumb');
+  const scrollTrack = scrollIndicator.querySelector('.scroll-track');
+  
+  if (scrollThumb && scrollTrack) {
+    let isDragging = false;
+    
+    // 更新滑块位置
+    function updateThumbPosition() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const thumbHeight = scrollTrack.offsetHeight;
+      const thumbMaxTop = thumbHeight - scrollThumb.offsetHeight;
+      
+      const thumbTop = (scrollTop / scrollableHeight) * thumbMaxTop;
+      scrollThumb.style.top = thumbTop + 'px';
+    }
+    
+    // 拖动滑块滚动
+    function startDrag(e) {
+      isDragging = true;
+      scrollThumb.style.cursor = 'grabbing';
+      e.preventDefault();
+    }
+    
+    function duringDrag(e) {
+      if (!isDragging) return;
+      
+      const trackRect = scrollTrack.getBoundingClientRect();
+      const trackHeight = trackRect.height;
+      const thumbHeight = scrollThumb.offsetHeight;
+      const maxThumbTop = trackHeight - thumbHeight;
+      
+      let clientY = e.clientY;
+      if (e.type === 'touchmove') {
+        clientY = e.touches[0].clientY;
+      }
+      
+      let thumbTop = clientY - trackRect.top - (thumbHeight / 2);
+      thumbTop = Math.max(0, Math.min(thumbTop, maxThumbTop));
+      
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollTop = (thumbTop / maxThumbTop) * scrollableHeight;
+      
+      window.scrollTo(0, scrollTop);
+      scrollThumb.style.top = thumbTop + 'px';
+    }
+    
+    function stopDrag() {
+      isDragging = false;
+      scrollThumb.style.cursor = 'grab';
+    }
+    
+    // 事件监听
+    scrollThumb.addEventListener('mousedown', startDrag);
+    document.addEventListener('mousemove', duringDrag);
+    document.addEventListener('mouseup', stopDrag);
+    
+    scrollThumb.addEventListener('touchstart', startDrag);
+    document.addEventListener('touchmove', duringDrag);
+    document.addEventListener('touchend', stopDrag);
+    
+    // 点击轨道快速跳转
+    scrollTrack.addEventListener('click', function(e) {
+      const trackRect = scrollTrack.getBoundingClientRect();
+      const clickY = e.clientY - trackRect.top;
+      const trackHeight = trackRect.height;
+      const thumbHeight = scrollThumb.offsetHeight;
+      
+      const thumbTop = Math.max(0, Math.min(clickY - (thumbHeight / 2), trackHeight - thumbHeight));
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollTop = (thumbTop / (trackHeight - thumbHeight)) * scrollableHeight;
+      
+      window.scrollTo(0, scrollTop);
+    });
+    
+    // 监听页面滚动更新滑块位置
+    window.addEventListener('scroll', updateThumbPosition);
+    window.addEventListener('resize', updateThumbPosition);
+    
+    // 初始化滑块位置
+    updateThumbPosition();
+  }
+});
+
+  </script>
+<!-- 右侧滑动条 -->
+<div class="scroll-indicator" id="scrollIndicator">
+  <div class="scroll-track">
+    <div class="scroll-thumb" id="scrollThumb"></div>
+  </div>
+</div>
+</body>
+</html>
